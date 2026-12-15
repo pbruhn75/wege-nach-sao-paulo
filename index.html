@@ -60,7 +60,7 @@ button{font:inherit}
 .tree .side{display:flex;flex-direction:column;gap:10px}
 .tree .stems{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stem{min-height:104px;display:flex;flex-direction:column;justify-content:center;border-radius:14px;padding:14px 12px;text-align:center;background:color-mix(in srgb,var(--sc) 14%,var(--card));border:2px solid var(--sc)}
-.stem b{display:block;font-family:Newsreader,serif;font-size:22px;color:var(--sc)}
+.stem b{display:block;font-family:Newsreader,serif;font-size:22px;color:var(--st)}
 .stem span{font-size:13px;color:var(--mute)}
 .tree .via{text-align:center;font-size:15px}.tree .via b{font-family:Newsreader,serif;font-size:19px}
 .tree .knot{text-align:center;margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
@@ -206,9 +206,9 @@ intro:["Zwischen 1882 und 1930 haben sich vier Familien auf den Weg über den At
 mapLegend:["Durchgezogene Linie: Route aus den Quellen belegt. Gestrichelt: Ziel belegt, genauer Seeweg nicht überliefert.","Linha contínua: rota comprovada pelas fontes. Tracejada: destino comprovado, rota marítima exata desconhecida."],
 pick:["Tippe auf einen Punkt der Karte.","Toque num ponto do mapa."],full:["Ganze Karte","Mapa inteiro"],
 treeH:["Wo bist du in dieser Geschichte?","Onde você está nesta história?"],
-treeP:["Vier Familienstämme führen über die Hochzeit von Ilse und Herman bis heute.","Quatro troncos familiares levam, pelo casamento de Ilse e Herman, até hoje."],
+treeP:["Vier Familienstämme sind über den Atlantik gekommen. Über die Hochzeit von Ilse und Herman führen sie alle zu dir.","Quatro troncos familiares atravessaram o Atlântico. Pelo casamento de Ilse e Herman, todos levam até você."],
 treeWed:["Hochzeit am 8.12.1951","Casamento em 8/12/1951"],
-you:["Ihre Kinder, Enkel, Urenkel – du","Filhos, netos, bisnetos – você"],
+you:["Ihre Kinder, Enkel, Urenkel – und du","Filhos, netos, bisnetos – e você"],
 timeH:["Was gleichzeitig in der Welt geschah","O que acontecia no mundo ao mesmo tempo"],
 timeP:["Oben die Familie, unten die Welt. Wer beides nebeneinander sieht, versteht, warum Menschen ihre Heimat verlassen.","Em cima a família, embaixo o mundo. Lado a lado, fica mais fácil entender por que as pessoas deixaram sua terra."],
 pickToni:["Toni 1914–1944","Toni 1914–1944"],pickWil:["Wilhelm 1879–1944","Wilhelm 1879–1944"],pickKla:["Klasing 1848–1973","Klasing 1848–1973"],
@@ -574,7 +574,7 @@ function render(){
  document.getElementById("l-de").setAttribute("aria-pressed",L==="de");document.getElementById("l-pt").setAttribute("aria-pressed",L==="pt");
  chips();drawMap();
  if(sel)showStop(sel[0],sel[1],true);else document.getElementById("info").innerHTML=`<p style="margin:0">${T.pick[L==="de"?0:1]}</p>`;
- { const col=id=>LINES.find(l=>l.id===id).color, side=k=>`<div class="side"><div class="stems">${STEMS[k].st.map(([id,n,o])=>`<div class="stem" style="--sc:${col(id)}"><b>${n}</b><span>${esc(o[L]).replace(" · ","<br>")}</span></div>`).join("")}</div><div class="arrow">↓</div><div class="via"><b>${STEMS[k].n}</b></div></div>`;
+ { const ln=id=>LINES.find(l=>l.id===id), side=k=>`<div class="side"><div class="stems">${STEMS[k].st.map(([id,n,o])=>`<div class="stem" style="--sc:${ln(id).hex};--st:${ln(id).color}"><b>${n}</b><span>${esc(o[L]).replace(" · ","<br>")}</span></div>`).join("")}</div><div class="arrow">↓</div><div class="via"><b>${STEMS[k].n}</b></div></div>`;
  document.getElementById("tree").innerHTML=`<div class="sides">${side("ilse")}${side("herman")}</div><div class="knot"><b>Ilse ∞ Herman</b>${T.treeWed[L==="de"?0:1]}</div><div class="arrow" style="margin:8px 0">↓</div><div style="text-align:center"><div class="node you" style="display:inline-block"><b>${T.you[L==="de"?0:1]}</b></div></div>`; }
  document.getElementById("tl").innerHTML=TL.map(e=>`<div class="yr-col"><div class="y">${e.y}</div><div class="ev fam">${esc(e.f[L])}<br>${tg(e.ft)}</div><div style="font-size:12px;color:var(--mute)">${L==="de"?"Welt":"Mundo"}</div><div class="ev world">${e.w?esc(e.w[L])+`<br><a class="tag t-ctx" href="${e.wl}">${TAG.ctx[L]} ↗</a>`:"–"}</div></div>`).join("");
  const S=STORIES[story],ix=L==="de"?0:1;
