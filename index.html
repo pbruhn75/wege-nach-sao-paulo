@@ -110,7 +110,7 @@ footer{font-size:13px;color:var(--mute)}
 </head>
 <body>
 <nav class="top"><div class="wrap">
-<a href="#karte" data-t="navMap"></a><a href="#zeit" data-t="navTime"></a><a href="#geschichten" data-t="navToni"></a><a href="#spiel" data-t="navGame"></a><a href="#faelle" data-t="navCases"></a><a href="#quellen" data-t="navSrc"></a>
+<a href="#karte" data-t="navMap"></a><a href="#zeit" data-t="navTime"></a><a href="#geschichten" data-t="navToni"></a><a href="#spiel" data-t="navGame"></a><a href="#faelle" data-t="navCases"></a><a href="#unterlagen" data-t="navDl"></a><a href="#quellen" data-t="navSrc"></a>
 <div class="lang" role="group" aria-label="Sprache / Idioma"><button id="l-de" aria-pressed="true">DE</button><button id="l-pt" aria-pressed="false">PT</button></div>
 </div></nav>
 
@@ -166,6 +166,12 @@ footer{font-size:13px;color:var(--mute)}
 </div>
 </div></section>
 
+<section class="band" id="unterlagen" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2 data-t="dlH"></h2>
+<p class="lead" data-t="dlP"></p>
+<div class="grid3" id="dl"></div>
+</div></section>
+
 <section class="band" id="quellen"><div class="wrap">
 <h2 data-t="srcH"></h2>
 <p class="lead" data-t="srcP"></p>
@@ -181,7 +187,11 @@ footer{font-size:13px;color:var(--mute)}
 const P={"Manubach":[712.7,82.3],"Meiderich":[703,67.1],"Antwerpen":[683.8,69.8],"Rio":[268.3,879.1],"Blumenau":[216.8,923.2],"SaoPaulo":[236.9,886.1],"Lemgo":[719.7,61.3],"Triest":[769.2,129],"Santos":[239.9,890.6],"Herzogenburg":[781.3,100.9],"Wien":[787.1,101.6],"Spalato":[794.9,152.1],"Neapel":[779.8,181],"Barcelona":[674.5,175.1],"Almeria":[637.1,224.8],"Gibraltar":[611.9,232.4],"Teneriffa":[515.9,316.7],"Kiel":[726.3,37.5],"Ipaussu":[209,880.7],"Messina":[794.9,211],"Aequator":[386.8,628.4],"Kanal":[624.2,84.7],"Biskaya":[568.3,146.8],"Ecke":[349.4,704.9],"Atl1":[463,409.7],"Ksea":[598,61.6],"Ksea2":[550.7,125.2],"Wolgast":[763,40.4],"Guarulhos":[238.6,884.9]};
 const TAG={doc:{de:"Dokument",pt:"Documento",c:"t-doc"},tb:{de:"Tagebuch",pt:"Diário",c:"t-tb"},zt:{de:"Zeitung",pt:"Jornal",c:"t-zt"},fam:{de:"Familienerzählung",pt:"Relato da família",c:"t-fam"},rech:{de:"Recherche",pt:"Pesquisa",c:"t-rech"},ctx:{de:"Zeitkontext",pt:"Contexto histórico",c:"t-ctx"}};
 const T={
-navMap:["Karte","Mapa"],navTime:["Zeitstrahl","Linha do tempo"],navToni:["Geschichten","Histórias"],navGame:["Spiele","Jogos"],navCases:["Mitforschen","Pesquise junto"],navSrc:["Quellen","Fontes"],
+navMap:["Karte","Mapa"],navTime:["Zeitstrahl","Linha do tempo"],navToni:["Geschichten","Histórias"],navGame:["Spiele","Jogos"],navCases:["Mitforschen","Pesquise junto"],navSrc:["Quellen","Fontes"],navDl:["Unterlagen","Documentos"],
+dlH:["Unterlagen zum Herunterladen","Documentos para baixar"],
+dlP:["Hier sammeln wir nach und nach die Unterlagen der Familienforschung. Lebende Familienmitglieder sind auch hier nicht namentlich genannt.","Aqui vamos reunindo aos poucos os documentos da pesquisa da família. Também aqui os familiares vivos não são citados pelo nome."],
+dlSoon:["folgt","em breve"],
+dlGet:["Herunterladen","Baixar"],
 title:["Vier Wege nach São Paulo","Quatro caminhos até São Paulo"],
 intro:["Zwischen 1882 und 1930 haben sich vier Familien auf den Weg über den Atlantik gemacht. Sie kamen aus einem Weindorf am Rhein, aus der Werftstadt Kiel, aus Triest und aus Niederösterreich. In São Paulo wurden sie eine Familie – deine. Wähle eine Linie und tippe auf die Stationen.","Entre 1882 e 1930, quatro famílias atravessaram o Atlântico. Vieram de uma vila de vinho no Reno, da cidade portuária de Kiel, de Trieste e da Baixa Áustria. Em São Paulo viraram uma família só – a sua. Escolha uma linha e toque nas paradas."],
 mapLegend:["Durchgezogene Linie: Route aus den Quellen belegt. Gestrichelt: Ziel belegt, genauer Seeweg nicht überliefert.","Linha contínua: rota comprovada pelas fontes. Tracejada: destino comprovado, rota marítima exata desconhecida."],
@@ -505,6 +515,16 @@ const CASES=[
 {h:{de:"Die Kolonie „St. Antonio“",pt:"A colônia „St. Antonio“"},t:{de:"Wo lag die gescheiterte Siedlung im Kaffeeland, in der Toni im Dezember 1919 lebte?",pt:"Onde ficava a colônia fracassada na zona do café, onde Toni viveu em dezembro de 1919?"}},
 {h:{de:"Wer war der Ratgeber in Santos?",pt:"Quem foi o conselheiro em Santos?"},t:{de:"Helga nennt Richard Haas, die Chronik von 1999 „den Reibl aus Triest“. Kennt jemand einen der beiden Namen?",pt:"Helga cita Richard Haas, a crônica de 1999 „o Reibl de Trieste“. Alguém conhece um desses nomes?"}}
 ];
+const DL=[
+{h:{de:"Stammbaum",pt:"Árvore genealógica"},items:[
+ {f:"unterlagen/stammbaum-grassmann-rostin-klasing.pdf",n:{de:"Stammbaum Grassmann · Rostin · Klasing",pt:"Árvore Grassmann · Rostin · Klasing"},d:{de:"PDF, 2 Seiten (A1), 0,4 MB · Stand 15.12.2026 · Seite 2: Erläuterungen, offene Fragen und Quellen",pt:"PDF, 2 páginas (A1), 0,4 MB · versão de 15/12/2026 · página 2 (em alemão): explicações, perguntas abertas e fontes"}}
+]},
+{h:{de:"Fotos",pt:"Fotos"},items:[]},
+{h:{de:"Chroniken",pt:"Crônicas"},items:[]},
+{h:{de:"Tagebücher",pt:"Diários"},items:[]},
+{h:{de:"Briefe",pt:"Cartas"},items:[]},
+{h:{de:"Dokumente",pt:"Documentos"},items:[]}
+];
 const SRC=[
 {t:"tb",de:"Tagebuch Antonia Poledna 1914–1921 (Original in Familienbesitz, Scans 2021)",pt:"Diário de Antonia Poledna 1914–1921 (original com a família, digitalizado em 2021)"},
 {t:"doc",de:"Legitimationsbuch für Krankenpflegerinnen, Österr. Rotes Kreuz; Heiratsurkunde São Paulo 1925; Carteira de identidade 1944; Geschäftskarte Klasing & Co. 1885",pt:"Caderneta de enfermeira, Cruz Vermelha Austríaca; certidão de casamento São Paulo 1925; carteira de identidade 1944; cartão comercial Klasing & Co. 1885"},
@@ -554,6 +574,7 @@ function render(){
  document.getElementById("cases").innerHTML=CASES.map(c=>`<div class="case"><h3 style="color:#fff">${esc(c.h[L])}</h3><p style="margin:0">${esc(c.t[L])}</p></div>`).join("");
  document.getElementById("u-contact").innerHTML=CONTACT?`${L==="de"?"Per E-Mail an":"Por e-mail para"} <a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>`:"";
  document.getElementById("tagkey").innerHTML=Object.keys(TAG).map(tg).join("");
+ document.getElementById("dl").innerHTML=DL.map(c=>`<div class="card"><h3 style="margin:0">${esc(c.h[L])}</h3>${c.items.length?c.items.map(i=>`<div><b>${esc(i.n[L])}</b><div style="font-size:14px;color:var(--mute);margin:4px 0 10px">${esc(i.d[L])}</div><a class="btn" href="${i.f}" download style="display:inline-flex;align-items:center;text-decoration:none">${T.dlGet[L==="de"?0:1]}</a></div>`).join(""):`<div style="color:var(--mute)">${T.dlSoon[L==="de"?0:1]}</div>`}</div>`).join("");
  document.getElementById("srclist").innerHTML=SRC.map(s=>`<li>${tg(s.t)} ${s.u?`<a href="${s.u}">${esc(s[L])}</a>`:esc(s[L])}</li>`).join("");
 }
 document.getElementById("l-de").onclick=()=>{L="de";try{localStorage.setItem("fam-lang",L)}catch(e){}render()};
