@@ -55,7 +55,16 @@ button{font:inherit}
 .info h3{color:#fff;margin:.2em 0}
 .legend{font-size:13px;color:#b9d3ce;margin-top:10px}
 .tree{display:grid;gap:10px;margin-top:8px}
-.tree .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tree{max-width:860px;margin:0 auto}
+.tree .sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.tree .side{display:flex;flex-direction:column;gap:10px}
+.tree .stems{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stem{min-height:104px;display:flex;flex-direction:column;justify-content:center;border-radius:14px;padding:14px 12px;text-align:center;background:color-mix(in srgb,var(--sc) 14%,var(--card));border:2px solid var(--sc)}
+.stem b{display:block;font-family:Newsreader,serif;font-size:22px;color:var(--sc)}
+.stem span{font-size:13px;color:var(--mute)}
+.tree .via{text-align:center;font-size:15px}.tree .via b{font-family:Newsreader,serif;font-size:19px}
+.tree .knot{text-align:center;margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.tree .knot b{display:block;font-family:Newsreader,serif;font-size:22px}
 .node{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;text-align:center;min-width:140px}
 .node b{display:block;font-family:Newsreader,serif;font-size:17px}
 .node.you{background:var(--gold);color:#1d1606;border:0}
@@ -197,7 +206,8 @@ intro:["Zwischen 1882 und 1930 haben sich vier Familien auf den Weg über den At
 mapLegend:["Durchgezogene Linie: Route aus den Quellen belegt. Gestrichelt: Ziel belegt, genauer Seeweg nicht überliefert.","Linha contínua: rota comprovada pelas fontes. Tracejada: destino comprovado, rota marítima exata desconhecida."],
 pick:["Tippe auf einen Punkt der Karte.","Toque num ponto do mapa."],full:["Ganze Karte","Mapa inteiro"],
 treeH:["Wo bist du in dieser Geschichte?","Onde você está nesta história?"],
-treeP:["Die vier Linien laufen in zwei Paaren zusammen – und dann bei Ilse und Herman. Von dort geht es weiter zu ihren Kindern, Enkeln und Urenkeln.","As quatro linhas se juntam em dois casais – e depois em Ilse e Herman. Dali a história segue para filhos, netos e bisnetos."],
+treeP:["Vier Familienstämme führen über die Hochzeit von Ilse und Herman bis heute.","Quatro troncos familiares levam, pelo casamento de Ilse e Herman, até hoje."],
+treeWed:["Hochzeit am 8.12.1951","Casamento em 8/12/1951"],
 you:["Ihre Kinder, Enkel, Urenkel – du","Filhos, netos, bisnetos – você"],
 timeH:["Was gleichzeitig in der Welt geschah","O que acontecia no mundo ao mesmo tempo"],
 timeP:["Oben die Familie, unten die Welt. Wer beides nebeneinander sieht, versteht, warum Menschen ihre Heimat verlassen.","Em cima a família, embaixo o mundo. Lado a lado, fica mais fácil entender por que as pessoas deixaram sua terra."],
@@ -269,7 +279,8 @@ const LINES=[
  {p:"Rio",y:"24.11.1919",de:["Rio de Janeiro","„Rio de Janeiro! Amerika! … Der erste Eindruck ist großartig.“"],pt:["Rio de Janeiro","„Rio de Janeiro! América! … A primeira impressão é grandiosa.“"],tags:["tb"]},
  {p:"Santos",y:"27.11.1919",de:["Santos","Ankunft. Weiter mit dem Zug zur Einwandererherberge im Stadtteil Brás in São Paulo."],pt:["Santos","Chegada. De trem até a Hospedaria de Imigrantes do Brás, em São Paulo."],tags:["tb"]}]}
 ];
-const TREE=[[{n:"Heinrich Jacob Grassmann ∞ Louise Jasper",s:"Grassmann"},{n:"Wilhelm Rostin ∞ Maria Helene Eder",s:"Rostin & Eder"},{n:"Hermann Bernhard Klasing ∞ Paula Kersten",s:"Klasing"},{n:"Johann ∞ Pauline Poledna",s:"Poledna"}],[{n:"Paulo Grassmann ∞ Anna Rostin",s:"1926"},{n:"Hans Klasing ∞ Toni Poledna",s:"1925"}],[{n:"Ilse Grassmann ∞ Herman Klasing",s:""}]];
+const STEMS={ilse:{n:"Ilse Grassmann",st:[["g","Grassmann",{de:"aus Manubach am Rhein · 1882",pt:"de Manubach, no Reno · 1882"}],["r","Rostin",{de:"aus Kiel · 1922",pt:"de Kiel · 1922"}]]},
+herman:{n:"Herman Klasing",st:[["k","Klasing",{de:"aus Triest · 1923",pt:"de Trieste · 1923"}],["p","Poledna",{de:"aus Niederösterreich · 1919",pt:"da Baixa Áustria · 1919"}]]}};
 const TL=[
 {y:"1875",f:{de:"Hermann Bernhard Klasing zieht von Lemgo nach Triest.",pt:"Hermann Bernhard Klasing muda-se de Lemgo para Trieste."},ft:"fam",w:{de:"Triest ist der wichtigste Hafen Österreich-Ungarns.",pt:"Trieste é o porto mais importante da Áustria-Hungria."},wl:"https://de.wikipedia.org/wiki/Triest"},
 {y:"1882",f:{de:"Die Grassmanns fahren von Antwerpen nach Rio.",pt:"Os Grassmann viajam de Antuérpia ao Rio."},ft:"fam",w:{de:"In den 1880er-Jahren wandern so viele Deutsche aus wie nie zuvor.",pt:"Na década de 1880, a emigração alemã atinge seu auge."},wl:"https://de.wikipedia.org/wiki/Deutsche_Auswanderung"},
@@ -563,7 +574,8 @@ function render(){
  document.getElementById("l-de").setAttribute("aria-pressed",L==="de");document.getElementById("l-pt").setAttribute("aria-pressed",L==="pt");
  chips();drawMap();
  if(sel)showStop(sel[0],sel[1],true);else document.getElementById("info").innerHTML=`<p style="margin:0">${T.pick[L==="de"?0:1]}</p>`;
- document.getElementById("tree").innerHTML=TREE.map(r=>`<div class="row">${r.map(n=>`<div class="node"><b>${esc(n.n)}</b>${esc(n.s)}</div>`).join("")}</div><div class="arrow">↓</div>`).join("")+`<div class="row"><div class="node you"><b>${T.you[L==="de"?0:1]}</b></div></div>`;
+ { const col=id=>LINES.find(l=>l.id===id).color, side=k=>`<div class="side"><div class="stems">${STEMS[k].st.map(([id,n,o])=>`<div class="stem" style="--sc:${col(id)}"><b>${n}</b><span>${esc(o[L]).replace(" · ","<br>")}</span></div>`).join("")}</div><div class="arrow">↓</div><div class="via"><b>${STEMS[k].n}</b></div></div>`;
+ document.getElementById("tree").innerHTML=`<div class="sides">${side("ilse")}${side("herman")}</div><div class="knot"><b>Ilse ∞ Herman</b>${T.treeWed[L==="de"?0:1]}</div><div class="arrow" style="margin:8px 0">↓</div><div style="text-align:center"><div class="node you" style="display:inline-block"><b>${T.you[L==="de"?0:1]}</b></div></div>`; }
  document.getElementById("tl").innerHTML=TL.map(e=>`<div class="yr-col"><div class="y">${e.y}</div><div class="ev fam">${esc(e.f[L])}<br>${tg(e.ft)}</div><div style="font-size:12px;color:var(--mute)">${L==="de"?"Welt":"Mundo"}</div><div class="ev world">${e.w?esc(e.w[L])+`<br><a class="tag t-ctx" href="${e.wl}">${TAG.ctx[L]} ↗</a>`:"–"}</div></div>`).join("");
  const S=STORIES[story],ix=L==="de"?0:1;
  document.getElementById("storypick").innerHTML=Object.entries(STORIES).map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${k===story}">${T[v.pick][ix]}</button>`).join("");
