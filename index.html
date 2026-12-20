@@ -74,6 +74,7 @@ button{font:inherit}
 .yr-col .y{font:600 30px Newsreader,serif;border-bottom:2px solid var(--ink);padding-bottom:2px}
 .ev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
 .ev.fam{border-left:5px solid var(--red)}
+.ev .fl{margin:0 0 6px}.ev .fl b{font-family:Newsreader,serif;font-size:17px}
 .ev.world{background:transparent;border-style:dashed;color:var(--mute)}
 .tlnav{display:flex;gap:8px;margin-top:4px}
 .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:500}
@@ -317,10 +318,7 @@ const TL=[
 {y:"1941",f:{de:"Heinrich Jacob Grassmann stirbt am 27. März in Santo Amaro.",pt:"Heinrich Jacob Grassmann morre em 27 de março em Santo Amaro."},ft:"doc",w:null},
 {y:"1944",f:{de:"Toni ist jetzt Brasilianerin – neuer Ausweis vom 4.7.1944.",pt:"Toni agora é brasileira – nova carteira de 4/7/1944."},ft:"doc",w:{de:"Brasilien kämpft seit 1942 gegen Deutschland. Deutsche gelten als „feindliche Ausländer“ – wie Toni 1914 in Frankreich.",pt:"Desde 1942 o Brasil está em guerra contra a Alemanha. Alemães são vistos como „estrangeiros inimigos“ – como Toni na França em 1914."},wl:"https://pt.wikipedia.org/wiki/Brasil_na_Segunda_Guerra_Mundial"},
 {y:"1947",f:{de:"Ernst zeichnet als „Ernesto Klasing“ 65 Bilder für ein Buch über Flussfischerei.",pt:"Ernst, como „Ernesto Klasing“, faz 65 desenhos para um livro sobre pesca fluvial."},ft:"rech",w:null},
-{y:"1951",f:{de:"Ilse Grassmann und Herman Klasing heiraten (8.12.).",pt:"Ilse Grassmann e Herman Klasing se casam (8/12)."},ft:"fam",w:null},
-{y:"1960",f:{de:"Herman Klasing wird Präsident des Schulvereins der Humboldtschule – für 21 Jahre.",pt:"Herman Klasing torna-se presidente da associação escolar do Colégio Humboldt – por 21 anos."},ft:"rech",w:null},
-{y:"1983",f:{de:"Die Aula im Neubau der Humboldtschule bekommt Herman Klasings Namen.",pt:"O auditório do novo prédio do Colégio Humboldt recebe o nome de Herman Klasing."},ft:"rech",w:null},
-{y:"1985",f:{de:"Herman Klasing wird Präsident des Schulvereins des Colégio Benjamin Constant.",pt:"Herman Klasing torna-se presidente da associação escolar do Colégio Benjamin Constant."},ft:"rech",w:null}
+{y:"1951–1985",fl:{de:[["1951","Ilse Grassmann und Herman Klasing heiraten (8.12.)."],["1960","Herman Klasing wird Präsident des Schulvereins der Humboldtschule – für 21 Jahre."],["1983","Die Aula im Neubau der Humboldtschule trägt seinen Namen."],["1985","Präsident des Schulvereins des Colégio Benjamin Constant."]],pt:[["1951","Ilse Grassmann e Herman Klasing se casam (8/12)."],["1960","Herman Klasing torna-se presidente da associação escolar do Colégio Humboldt – por 21 anos."],["1983","O auditório do novo prédio do Colégio Humboldt recebe o seu nome."],["1985","Presidente da associação escolar do Colégio Benjamin Constant."]]},fts:["fam","rech"],w:null}
 ];
 const CH=[
 {when:{de:"Sommer 1914 · Dinard, Bretagne",pt:"Verão de 1914 · Dinard, Bretanha"},h:{de:"Ein Sommer am Meer",pt:"Um verão à beira-mar"},
@@ -614,7 +612,7 @@ function render(){
  if(sel)showStop(sel[0],sel[1],true);else document.getElementById("info").innerHTML=`<p style="margin:0">${T.pick[L==="de"?0:1]}</p>`;
  { const ln=id=>LINES.find(l=>l.id===id), side=k=>`<div class="side"><div class="stems">${STEMS[k].st.map(([id,n,o])=>`<div class="stem" style="--sc:${ln(id).hex};--st:${ln(id).color}"><b>${n}</b><span>${esc(o[L]).replace(" · ","<br>")}</span></div>`).join("")}</div><div class="arrow">↓</div><div class="via"><b>${STEMS[k].n}</b></div></div>`;
  document.getElementById("tree").innerHTML=`<div class="sides">${side("ilse")}${side("herman")}</div><div class="knot"><b>Ilse ∞ Herman</b>${T.treeWed[L==="de"?0:1]}</div><div class="arrow" style="margin:8px 0">↓</div><div style="text-align:center"><div class="node you" style="display:inline-block"><b>${T.you[L==="de"?0:1]}</b></div></div>`; }
- document.getElementById("tl").innerHTML=TL.map(e=>`<div class="yr-col"><div class="y">${e.y}</div><div class="ev fam">${esc(e.f[L])}<br>${tg(e.ft)}</div><div style="font-size:12px;color:var(--mute)">${L==="de"?"Welt":"Mundo"}</div><div class="ev world">${e.w?esc(e.w[L])+`<br><a class="tag t-ctx" href="${e.wl}">${TAG.ctx[L]} ↗</a>`:"–"}</div></div>`).join("");
+ document.getElementById("tl").innerHTML=TL.map(e=>`<div class="yr-col"><div class="y">${e.y}</div><div class="ev fam">${e.fl?e.fl[L].map(([y,t])=>`<div class="fl"><b>${y}</b> ${esc(t)}</div>`).join(""):esc(e.f[L])}<br>${(e.fts||[e.ft]).map(tg).join("")}</div><div style="font-size:12px;color:var(--mute)">${L==="de"?"Welt":"Mundo"}</div><div class="ev world">${e.w?esc(e.w[L])+`<br><a class="tag t-ctx" href="${e.wl}">${TAG.ctx[L]} ↗</a>`:"–"}</div></div>`).join("");
  const S=STORIES[story],ix=L==="de"?0:1;
  document.getElementById("storypick2").innerHTML=document.getElementById("storypick").innerHTML=Object.entries(STORIES).map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${k===story}">${T[v.pick][ix]}</button>`).join("");
  document.getElementById("st-h").textContent=T[S.h][ix];document.getElementById("st-p").textContent=T[S.p][ix];document.getElementById("st-ask").textContent=T[S.ask][ix];
