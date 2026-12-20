@@ -116,6 +116,12 @@ dialog::backdrop{background:#000c}
 footer{font-size:13px;color:var(--mute)}
 @media(max-width:820px){.lang{order:-1;margin-left:0}.hero,.chapter,.det{grid-template-columns:minmax(0,1fr)}.chapter:nth-child(even) figure{order:0}.mapbox{max-height:none}}
 @media(prefers-reduced-motion:reduce){.route{transition:none}}
+#marine .chip{border-color:var(--line);background:var(--card);color:var(--ink)}#marine .chip[aria-pressed=true]{background:var(--sea);color:#fff}
+#marine .info{background:var(--card);border-color:var(--line);color:var(--ink)}#marine .info h3{color:var(--ink)}#marine .info .when{font:600 13px Inter;color:var(--red)}#marine .legend{color:var(--mute)}
+.eggbtn{display:inline-flex;margin-top:8px;text-decoration:none}
+.mapbox2{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#cfe3e6}.mapbox2 svg{display:block;width:100%;height:auto}
+.marine2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:22px 0}.mw,.ms{padding:10px 0;border-top:1px solid var(--line);font-size:15px}.ms>div{color:var(--mute);margin-top:2px}
+.mimgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -148,6 +154,19 @@ footer{font-size:13px;color:var(--mute)}
 <div class="tlnav"><button class="btn" id="tlPrev" aria-label="zurück">←</button><button class="btn" id="tlNext" aria-label="weiter">→</button></div>
 </div></section>
 
+<section class="band" id="marine" hidden style="border-top:1px solid var(--line)"><div class="wrap">
+<h2 id="marineH"></h2>
+<p class="lead" id="marineP"></p>
+<h3 id="marineMapH" style="margin:18px 0 8px"></h3>
+<div class="chips" id="marineChips"></div>
+<div class="mapbox2"><svg id="marineMap" viewBox="0 0 1000 520" aria-label="Karte der Seefahrt"><image href="marine-land.svg" x="0" y="0" width="1000" height="520" style="pointer-events:none"/><g id="marineMapG"></g></svg></div>
+<div class="info" id="marineInfo" aria-live="polite" style="margin-top:12px"></div>
+<p class="legend" id="marineNote"></p>
+<div class="marine2"><div id="marineWorld"></div><div id="marineShips"></div></div>
+<div id="marineImgs" class="mimgs"></div>
+<p class="legend" id="marineSrc"></p>
+<p><button class="btn" id="marineClose"></button></p>
+</div></section>
 <section class="band" id="geschichten" style="background:light-dark(#f3efe6,#111c1a)"><div class="wrap">
 <div class="chips" id="storypick" style="margin-top:0"></div>
 <h2 id="st-h"></h2>
@@ -298,6 +317,7 @@ const TL=[
 {y:"1875",f:{de:"Hermann Bernhard Klasing zieht von Lemgo nach Triest.",pt:"Hermann Bernhard Klasing muda-se de Lemgo para Trieste."},ft:"fam",w:{de:"Triest ist der wichtigste Hafen Österreich-Ungarns.",pt:"Trieste é o porto mais importante da Áustria-Hungria."},wl:"https://de.wikipedia.org/wiki/Triest"},
 {y:"1882",f:{de:"Die Grassmanns fahren von Antwerpen nach Rio.",pt:"Os Grassmann viajam de Antuérpia ao Rio."},ft:"fam",w:{de:"In den 1880er-Jahren wandern so viele Deutsche aus wie nie zuvor.",pt:"Na década de 1880, a emigração alemã atinge seu auge."},wl:"https://de.wikipedia.org/wiki/Deutsche_Auswanderung"},
 {y:"1888",f:{de:"Heinrich Jacob geht 1889 nach São Paulo.",pt:"Heinrich Jacob vai para São Paulo em 1889."},ft:"fam",w:{de:"Brasilien schafft mit der Lei Áurea die Sklaverei ab. São Paulo wirbt nun gezielt Arbeitskräfte aus Europa an.",pt:"O Brasil abole a escravidão com a Lei Áurea. São Paulo passa a atrair trabalhadores europeus."},wl:"https://pt.wikipedia.org/wiki/Lei_%C3%81urea"},
+{y:"1900",f:{de:"Wilhelm Rostin fährt als Heizer auf dem Panzerkreuzer Fürst Bismarck von Kiel nach China und kommt 1902 zurück.",pt:"Wilhelm Rostin viaja como foguista no cruzador encouraçado Fürst Bismarck, de Kiel até a China, e volta em 1902."},ft:"fam",w:{de:"Der Boxeraufstand erschüttert China. Deutschland schickt Schiffe und ein Expeditionskorps, Graf Waldersee wird Oberbefehlshaber.",pt:"A Revolta dos Boxers abala a China. A Alemanha envia navios e um corpo expedicionário; o conde Waldersee torna-se comandante supremo."},wl:"https://de.wikipedia.org/wiki/Boxeraufstand",egg:true},
 {y:"1906",f:{de:"Wilhelm Rostin und Maria Helene Eder heiraten in Wolgast.",pt:"Wilhelm Rostin e Maria Helene Eder se casam em Wolgast."},ft:"doc",w:null},
 {y:"1909",f:{de:"Heinrich Jacob Grassmann weiht in Santo Amaro seine Hammerschmiede mit Wasserkraft ein.",pt:"Heinrich Jacob Grassmann inaugura em Santo Amaro sua forja de martelo movida a água."},ft:"tb",w:null},
 {y:"1913",f:{de:"Gustav Klasing wird als Marineoffizier bei der Armee zum Feldpiloten ausgebildet.",pt:"Gustav Klasing, oficial da Marinha, forma-se piloto no Exército."},ft:"rech",w:null},
@@ -614,7 +634,7 @@ function render(){
  if(sel)showStop(sel[0],sel[1],true);else document.getElementById("info").innerHTML=`<p style="margin:0">${T.pick[L==="de"?0:1]}</p>`;
  { const ln=id=>LINES.find(l=>l.id===id), side=k=>`<div class="side"><div class="stems">${STEMS[k].st.map(([id,n,o])=>`<div class="stem" style="--sc:${ln(id).hex};--st:${ln(id).color}"><b>${n}</b><span>${esc(o[L]).replace(" · ","<br>")}</span></div>`).join("")}</div><div class="arrow">↓</div><div class="via"><b>${STEMS[k].n}</b></div></div>`;
  document.getElementById("tree").innerHTML=`<div class="sides">${side("ilse")}${side("herman")}</div><div class="knot"><b>Ilse ∞ Herman</b>${T.treeWed[L==="de"?0:1]}</div><div class="arrow" style="margin:8px 0">↓</div><div style="text-align:center"><div class="node you" style="display:inline-block"><b>${T.you[L==="de"?0:1]}</b></div></div>`; }
- document.getElementById("tl").innerHTML=TL.map(e=>`<div class="yr-col"><div class="y">${e.y}</div><div class="ev fam">${e.fl?e.fl[L].map(([y,t])=>`<div class="fl"><b>${y}</b> ${esc(t)}</div>`).join(""):esc(e.f[L])}<br>${(e.fts||[e.ft]).map(tg).join("")}</div><div style="font-size:12px;color:var(--mute)">${L==="de"?"Welt":"Mundo"}</div><div class="ev world">${e.w?esc(e.w[L])+`<br><a class="tag t-ctx" href="${e.wl}">${TAG.ctx[L]} ↗</a>`:"–"}</div></div>`).join("");
+ document.getElementById("tl").innerHTML=TL.map(e=>`<div class="yr-col"><div class="y">${e.y}</div><div class="ev fam">${e.fl?e.fl[L].map(([y,t])=>`<div class="fl"><b>${y}</b> ${esc(t)}</div>`).join(""):esc(e.f[L])}<br>${(e.fts||[e.ft]).map(tg).join("")}${e.egg?`<br><a class="btn eggbtn" href="#marine" data-marine>⚓ ${L==="de"?"Wilhelms Marinezeit: Karte und Bilder":"Wilhelm na Marinha: mapa e imagens"}</a>`:""}</div><div style="font-size:12px;color:var(--mute)">${L==="de"?"Welt":"Mundo"}</div><div class="ev world">${e.w?esc(e.w[L])+`<br><a class="tag t-ctx" href="${e.wl}">${TAG.ctx[L]} ↗</a>`:"–"}</div></div>`).join("");
  const S=STORIES[story],ix=L==="de"?0:1;
  document.getElementById("storypick2").innerHTML=document.getElementById("storypick").innerHTML=Object.entries(STORIES).map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${k===story}">${T[v.pick][ix]}</button>`).join("");
  document.getElementById("st-h").textContent=T[S.h][ix];document.getElementById("st-p").textContent=T[S.p][ix];document.getElementById("st-ask").textContent=T[S.ask][ix];
@@ -627,6 +647,7 @@ function render(){
  document.getElementById("tagkey").innerHTML=Object.keys(TAG).map(tg).join("");
  document.getElementById("dl").innerHTML=DL.map(c=>`<div class="card"><h3 style="margin:0">${esc(c.h[L])}</h3>${c.items.length?c.items.map(i=>`<div><b>${esc(i.n[L])}</b><div style="font-size:14px;color:var(--mute);margin:4px 0 10px">${esc(i.d[L])}</div><a class="btn" href="${i.f}" download style="display:inline-flex;align-items:center;text-decoration:none">${T.dlGet[L==="de"?0:1]}</a></div>`).join(""):`<div style="color:var(--mute)">${T.dlSoon[L==="de"?0:1]}</div>`}</div>`).join("");
  document.getElementById("srclist").innerHTML=SRC.map(s=>`<li>${tg(s.t)} ${s.u?`<a href="${s.u}">${esc(s[L])}</a>`:esc(s[L])}</li>`).join("");
+ window.renderMarine&&window.renderMarine();
 }
 document.getElementById("l-de").onclick=()=>{L="de";try{localStorage.setItem("fam-lang",L)}catch(e){}render()};
 document.getElementById("l-pt").onclick=()=>{L="pt";try{localStorage.setItem("fam-lang",L)}catch(e){}render()};
@@ -650,5 +671,6 @@ document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("i
 render();fromHash();
 }
 </script>
+<script src="marine.js" defer></script>
 </body>
 </html>
