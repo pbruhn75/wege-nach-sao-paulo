@@ -42,7 +42,7 @@ button{font:inherit}
 .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px}
 .chip i{width:12px;height:12px;border-radius:50%;display:block}
 .chip[aria-pressed=true]{background:#fff;color:#0e4a4f}
-#storypick .chip{border-color:var(--line);background:var(--card);color:var(--ink)}#storypick .chip[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+#storypick .chip,#storypick2 .chip{border-color:var(--line);background:var(--card);color:var(--ink)}#storypick .chip[aria-pressed=true],#storypick2 .chip[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
 .mapbox{position:relative;aspect-ratio:660/930;max-height:84vh;width:100%;margin-inline:auto;background:#0b3b40;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px #0004}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%}
 .route{fill:none;stroke-width:3.2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;transition:opacity .4s}
@@ -154,6 +154,8 @@ footer{font-size:13px;color:var(--mute)}
 <div id="chapters"></div>
 <div class="card" id="st-more" style="margin:28px 0"></div>
 <div class="ask" id="st-ask"></div>
+<p style="margin:28px 0 8px;font-weight:600" data-t="otherSt"></p>
+<div class="chips" id="storypick2" style="margin-top:0"></div>
 </div></section>
 
 <section class="band" id="spiel"><div class="wrap">
@@ -204,6 +206,7 @@ dlSoon:["folgt","em breve"],
 dlGet:["Herunterladen","Baixar"],
 moreH:["Zum Weiterlesen: die Originale","Para ler mais: os originais"],
 moreAll:["Alle Unterlagen zum Herunterladen","Todos os documentos para baixar"],
+otherSt:["Weitere Geschichten","Outras histórias"],
 title:["Vier Wege nach São Paulo","Quatro caminhos até São Paulo"],
 intro:["Zwischen 1882 und 1930 haben sich vier Familien auf den Weg über den Atlantik gemacht. Sie kamen aus einem Weindorf am Rhein, aus der Werftstadt Kiel, aus Triest und aus Niederösterreich. In São Paulo wurden sie eine Familie – deine. Wähle eine Linie und tippe auf die Stationen.","Entre 1882 e 1930, quatro famílias atravessaram o Atlântico. Vieram de uma vila de vinho no Reno, da cidade portuária de Kiel, de Trieste e da Baixa Áustria. Em São Paulo viraram uma família só – a sua. Escolha uma linha e toque nas paradas."],
 mapLegend:["Durchgezogene Linie: Route aus den Quellen belegt. Gestrichelt: Ziel belegt, genauer Seeweg nicht überliefert.","Linha contínua: rota comprovada pelas fontes. Tracejada: destino comprovado, rota marítima exata desconhecida."],
@@ -611,7 +614,7 @@ function render(){
  document.getElementById("tree").innerHTML=`<div class="sides">${side("ilse")}${side("herman")}</div><div class="knot"><b>Ilse ∞ Herman</b>${T.treeWed[L==="de"?0:1]}</div><div class="arrow" style="margin:8px 0">↓</div><div style="text-align:center"><div class="node you" style="display:inline-block"><b>${T.you[L==="de"?0:1]}</b></div></div>`; }
  document.getElementById("tl").innerHTML=TL.map(e=>`<div class="yr-col"><div class="y">${e.y}</div><div class="ev fam">${esc(e.f[L])}<br>${tg(e.ft)}</div><div style="font-size:12px;color:var(--mute)">${L==="de"?"Welt":"Mundo"}</div><div class="ev world">${e.w?esc(e.w[L])+`<br><a class="tag t-ctx" href="${e.wl}">${TAG.ctx[L]} ↗</a>`:"–"}</div></div>`).join("");
  const S=STORIES[story],ix=L==="de"?0:1;
- document.getElementById("storypick").innerHTML=Object.entries(STORIES).map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${k===story}">${T[v.pick][ix]}</button>`).join("");
+ document.getElementById("storypick2").innerHTML=document.getElementById("storypick").innerHTML=Object.entries(STORIES).map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${k===story}">${T[v.pick][ix]}</button>`).join("");
  document.getElementById("st-h").textContent=T[S.h][ix];document.getElementById("st-p").textContent=T[S.p][ix];document.getElementById("st-ask").textContent=T[S.ask][ix];
  { const items=DL.flatMap(c=>c.items); document.getElementById("st-more").innerHTML=`<h3 style="margin:0 0 10px">${T.moreH[ix]}</h3><ul style="margin:0 0 10px;padding-left:20px">${(S.more||[]).map(f=>items.find(i=>i.f===f)).filter(Boolean).map(i=>`<li style="margin:4px 0"><a href="${i.f}" download>${esc(i.n[L])}</a> <span style="font-size:13px;color:var(--mute)">· ${esc(i.d[L])}</span></li>`).join("")}</ul><a href="#unterlagen">${T.moreAll[ix]} →</a>`; }
  document.getElementById("chapters").innerHTML=S.ch.map(c=>`<article class="chapter"${c.img?"":` style="grid-template-columns:minmax(0,1fr)"`}><div><div class="when">${esc(c.when[L])}</div><h3 style="font-size:clamp(24px,3vw,32px)">${esc(c.h[L])}</h3><p>${esc(c.t[L])}</p>${c.q?`<div class="quote">${esc(c.q[L])}<small>${c.qs?esc(c.qs[L]):(L==="de"?"Toni im Tagebuch":"Toni no diário")}</small></div>`:""}${c.ctx?`<div class="ctx"><b>${TAG.ctx[L]}</b>${esc(c.ctx[L])}${c.ctxl?` <a href="${c.ctxl}">↗</a>`:""}</div>`:""}<div style="margin-top:10px">${c.tags.map(tg).join("")}</div></div>${c.img?`<figure><img src="${c.img}" alt="${esc(c.cap[L])}" loading="lazy" data-z><figcaption>${esc(c.cap[L])}</figcaption></figure>`:""}</article>`).join("");
@@ -626,7 +629,7 @@ function render(){
 document.getElementById("l-de").onclick=()=>{L="de";try{localStorage.setItem("fam-lang",L)}catch(e){}render()};
 document.getElementById("l-pt").onclick=()=>{L="pt";try{localStorage.setItem("fam-lang",L)}catch(e){}render()};
 document.getElementById("full").onclick=()=>setVB(FULL);
-document.getElementById("storypick").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;story=b.dataset.s;try{history.replaceState(null,"","#"+story)}catch(x){}render();document.getElementById("geschichten").scrollIntoView({behavior:"smooth"})});
+for(const id of ["storypick","storypick2"])document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;story=b.dataset.s;try{history.replaceState(null,"","#"+story)}catch(x){}render();document.getElementById("geschichten").scrollIntoView({behavior:"smooth"})});
 const fromHash=()=>{const h=location.hash.slice(1);if(STORIES[h]){story=h;render();document.getElementById("geschichten").scrollIntoView()}};
 addEventListener("hashchange",fromHash);
 document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;active=active===b.dataset.c?null:b.dataset.c;if(active)showStop(active,0);else{chips();drawMap()}});
