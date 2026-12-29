@@ -80,7 +80,7 @@ function info(L){
 }
 function render(){
  const sec=el("marine");if(!sec)return;
- const Lg=(typeof L!=="undefined"?L:"de");
+ const Lg=window.FAMLANG||"de";
  el("marineH").textContent=TX.h[Lg];el("marineP").textContent=TX.p[Lg];
  el("marineMapH").textContent=TX.mapH[Lg];
  el("marineChips").innerHTML=[["out","#b5521b",TX.out],["sp","#6b3fa0",TX.sp],["back","#1f6f8b",TX.back]].map(([id,c,t])=>`<button class="chip" data-leg="${id}" aria-pressed="${leg===id}"><i style="background:${c}"></i>${esc(t[Lg])}</button>`).join("")+

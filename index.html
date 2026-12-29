@@ -658,7 +658,7 @@ function render(){
  document.getElementById("tagkey").innerHTML=Object.keys(TAG).map(tg).join("");
  document.getElementById("dl").innerHTML=DL.map(c=>`<div class="card"><h3 style="margin:0">${esc(c.h[L])}</h3>${c.items.length?c.items.map(i=>`<div><b>${esc(i.n[L])}</b><div style="font-size:14px;color:var(--mute);margin:4px 0 10px">${esc(i.d[L])}</div><a class="btn" href="${i.f}" download style="display:inline-flex;align-items:center;text-decoration:none">${T.dlGet[L==="de"?0:1]}</a></div>`).join(""):`<div style="color:var(--mute)">${T.dlSoon[L==="de"?0:1]}</div>`}</div>`).join("");
  document.getElementById("srclist").innerHTML=SRC.map(s=>`<li>${tg(s.t)} ${s.u?`<a href="${s.u}">${esc(s[L])}</a>`:esc(s[L])}</li>`).join("");
- window.renderMarine&&window.renderMarine();
+ window.FAMLANG=L;window.renderMarine&&window.renderMarine();
 }
 document.getElementById("l-de").onclick=()=>{L="de";try{localStorage.setItem("fam-lang",L)}catch(e){}render()};
 document.getElementById("l-pt").onclick=()=>{L="pt";try{localStorage.setItem("fam-lang",L)}catch(e){}render()};
